@@ -1,0 +1,78 @@
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import useDocumentTitle from '../hooks/useDocumentTitle.js'
+import { getProductById } from '../services/products.js'
+import { getErrorMessage } from '../utils/firebaseErrors.js'
+import ItemDetail from './ItemDetail.jsx'
+import Loader from './Loader.jsx'
+import Message from './Message.jsx'
+
+function ItemDetailContainer() {
+  const { id } = useParams()
+  const [product, setProduct] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [attempt, setAttempt] = useState(0)
+
+  useDocumentTitle(product?.title)
+
+  useEffect(() => {
+    let isCurrent = true
+
+    const loadProduct = async () => {
+      setLoading(true)
+      setError(null)
+      try {
+        const foundProduct = await getProductById(id)
+        if (isCurrent) setProduct(foundProduct)
+      } catch (loadError) {
+        if (isCurrent) setError(getErrorMessage(loadError))
+      } finally {
+        if (isCurrent) setLoading(false)
+      }
+    }
+
+    loadProduct()
+
+    return () => {
+      isCurrent = false
+    }
+  }, [id, attempt])
+
+  if (loading) return <Loader text="Cargando producto…" />
+
+  if (error) {
+    return (
+      <Message
+        isError
+        title="No pudimos cargar el producto"
+        actions={
+          <button type="button" className="button" onClick={() => setAttempt(attempt + 1)}>
+            Reintentar
+          </button>
+        }
+      >
+        {error}
+      </Message>
+    )
+  }
+
+  if (!product) {
+    return (
+      <Message
+        title="Este producto no existe"
+        actions={
+          <Link to="/" className="button">
+            Ver el catálogo
+          </Link>
+        }
+      >
+        Puede que lo hayamos dejado de vender o que el enlace sea incorrecto.
+      </Message>
+    )
+  }
+
+  return <ItemDetail product={product} />
+}
+
+export default ItemDetailContainer
