@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom'
 import { CATEGORY_LABELS } from '../utils/categories.js'
+import CartWidget from './CartWidget.jsx'
 
 function Navbar() {
   return (
@@ -9,6 +10,9 @@ function Navbar() {
           <img src="/favicon.svg" alt="" width="32" height="32" />
           Café Origen
         </Link>
+        <div className="navbar__actions">
+          <CartWidget />
+        </div>
       </div>
       <nav className="navbar__categories" aria-label="Categorías">
         <NavLink to="/" end>

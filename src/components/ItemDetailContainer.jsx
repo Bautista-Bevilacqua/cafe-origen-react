@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { useCart } from '../context/CartContext.jsx'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
 import { getProductById } from '../services/products.js'
 import { getErrorMessage } from '../utils/firebaseErrors.js'
@@ -9,6 +10,7 @@ import Message from './Message.jsx'
 
 function ItemDetailContainer() {
   const { id } = useParams()
+  const { addItem, getQuantity } = useCart()
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -72,7 +74,13 @@ function ItemDetailContainer() {
     )
   }
 
-  return <ItemDetail product={product} />
+  return (
+    <ItemDetail
+      product={product}
+      quantityInCart={getQuantity(product.id)}
+      onAdd={(quantity) => addItem(product, quantity)}
+    />
+  )
 }
 
 export default ItemDetailContainer
