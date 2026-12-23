@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { CATEGORY_LABELS } from '../utils/categories.js'
 import CartWidget from './CartWidget.jsx'
+import SessionMenu from './SessionMenu.jsx'
 
 function Navbar() {
   return (
@@ -11,6 +12,7 @@ function Navbar() {
           Café Origen
         </Link>
         <div className="navbar__actions">
+          <SessionMenu />
           <CartWidget />
         </div>
       </div>
