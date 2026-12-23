@@ -31,7 +31,7 @@ function App() {
             <Route element={<Layout />}>
               <Route
                 path="/"
-                element={<ItemListContainer greeting="Café de origen, recién tostado para tu casa" />}
+                element={<ItemListContainer greeting="Tu mañana merece mejor café" />}
               />
               <Route path="/category/:id" element={<ItemListContainer />} />
               <Route path="/item/:id" element={<ItemDetailContainer />} />

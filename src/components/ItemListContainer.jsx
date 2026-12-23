@@ -4,6 +4,8 @@ import useDocumentTitle from '../hooks/useDocumentTitle.js'
 import { getProducts } from '../services/products.js'
 import { getCategoryLabel } from '../utils/categories.js'
 import { getErrorMessage } from '../utils/firebaseErrors.js'
+import CategoryStrip from './CategoryStrip.jsx'
+import Hero from './Hero.jsx'
 import ItemList from './ItemList.jsx'
 import Loader from './Loader.jsx'
 import Message from './Message.jsx'
@@ -41,51 +43,67 @@ function ItemListContainer({ greeting }) {
     }
   }, [categoryId, attempt])
 
-  if (loading) return <Loader text="Cargando productos…" />
+  const renderProducts = () => {
+    if (loading) return <Loader text="Cargando productos…" />
 
-  if (error) {
-    return (
-      <Message
-        isError
-        title="No pudimos cargar los productos"
-        actions={
-          <button type="button" className="button" onClick={() => setAttempt(attempt + 1)}>
-            Reintentar
-          </button>
-        }
-      >
-        {error}
-      </Message>
-    )
+    if (error) {
+      return (
+        <Message
+          isError
+          title="No pudimos cargar los productos"
+          actions={
+            <button type="button" className="button" onClick={() => setAttempt(attempt + 1)}>
+              Reintentar
+            </button>
+          }
+        >
+          {error}
+        </Message>
+      )
+    }
+
+    if (items.length === 0) {
+      return (
+        <Message
+          title="No hay productos para mostrar"
+          actions={
+            categoryId && (
+              <Link to="/" className="button">
+                Ver todo el catálogo
+              </Link>
+            )
+          }
+        >
+          {categoryId
+            ? `No encontramos productos en la categoría "${getCategoryLabel(categoryId)}".`
+            : 'El catálogo todavía está vacío. Volvé a visitarnos pronto.'}
+        </Message>
+      )
+    }
+
+    return <ItemList items={items} />
   }
 
-  if (items.length === 0) {
+  if (categoryId) {
     return (
-      <Message
-        title="No hay productos para mostrar"
-        actions={
-          categoryId && (
-            <Link to="/" className="button">
-              Ver todo el catálogo
-            </Link>
-          )
-        }
-      >
-        {categoryId
-          ? `No encontramos productos en la categoría "${getCategoryLabel(categoryId)}".`
-          : 'El catálogo todavía está vacío. Volvé a visitarnos pronto.'}
-      </Message>
+      <>
+        <header className="category-header" data-category={categoryId}>
+          <h1>{getCategoryLabel(categoryId)}</h1>
+        </header>
+        {renderProducts()}
+      </>
     )
   }
 
   return (
-    <section>
-      <header className="catalog__header">
-        <h1>{categoryId ? getCategoryLabel(categoryId) : greeting}</h1>
-        <p>{items.length === 1 ? '1 producto' : `${items.length} productos`}</p>
-      </header>
-      <ItemList items={items} />
-    </section>
+    <>
+      <Hero greeting={greeting} />
+      <CategoryStrip />
+      <section id="catalogo" className="catalog">
+        <h2>Todos los productos</h2>
+        {renderProducts()}
+      </section>
+    </>
   )
 }
 

@@ -5,12 +5,14 @@ import { formatPrice } from '../utils/formatPrice.js'
 function Item({ id, title, image, category, price }) {
   return (
     <article className="item">
-      <img src={image} alt={title} width="800" height="600" loading="lazy" />
+      <div className="item__image" data-category={category}>
+        <img src={image} alt={title} width="1000" height="1000" loading="lazy" />
+      </div>
       <div className="item__body">
         <p className="item__category">{getCategoryLabel(category)}</p>
-        <h2>{title}</h2>
+        <h3>{title}</h3>
         <p className="price">{formatPrice(price)}</p>
-        <Link to={`/item/${id}`} className="button button--secondary" aria-label={`Ver detalle de ${title}`}>
+        <Link to={`/item/${id}`} className="item__link" aria-label={`Ver detalle de ${title}`}>
           Ver detalle
         </Link>
       </div>

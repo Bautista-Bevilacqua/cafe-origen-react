@@ -66,7 +66,7 @@ Lectura pública. Desde la aplicación no se puede escribir.
   "title": "Colombia Huila 250 g",
   "description": "Grano 100 % arábica del sur de Colombia, con tueste medio...",
   "price": 11500,
-  "image": "/images/colombia-huila.svg",
+  "image": "/images/colombia-huila.webp",
   "category": "cafe-en-grano",
   "stock": 20
 }

@@ -14,7 +14,7 @@ async function seed() {
 
   // El id es fijo: ejecutar el script de nuevo actualiza los productos sin duplicarlos.
   products.forEach(({ id, ...product }) => {
-    batch.set(db.collection('products').doc(id), { ...product, image: `/images/${id}.svg` })
+    batch.set(db.collection('products').doc(id), { ...product, image: `/images/${id}.webp` })
   })
 
   await batch.commit()

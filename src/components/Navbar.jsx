@@ -6,16 +6,10 @@ import SessionMenu from './SessionMenu.jsx'
 function Navbar() {
   return (
     <header className="navbar">
-      <div className="navbar__top">
-        <Link to="/" className="brand">
-          <img src="/favicon.svg" alt="" width="32" height="32" />
-          Café Origen
-        </Link>
-        <div className="navbar__actions">
-          <SessionMenu />
-          <CartWidget />
-        </div>
-      </div>
+      <Link to="/" className="brand">
+        <img src="/favicon.svg" alt="" width="34" height="34" />
+        Café Origen
+      </Link>
       <nav className="navbar__categories" aria-label="Categorías">
         <NavLink to="/" end>
           Todo
@@ -26,6 +20,10 @@ function Navbar() {
           </NavLink>
         ))}
       </nav>
+      <div className="navbar__actions">
+        <SessionMenu />
+        <CartWidget />
+      </div>
     </header>
   )
 }

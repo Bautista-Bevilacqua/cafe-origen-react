@@ -9,9 +9,11 @@ function ItemDetail({ product, quantityInCart, onAdd }) {
 
   return (
     <article className="item-detail">
-      <img src={image} alt={title} width="800" height="600" />
+      <div className="item-detail__image" data-category={category}>
+        <img src={image} alt={title} width="1000" height="1000" />
+      </div>
       <div className="item-detail__info">
-        <Link to={`/category/${category}`}>{getCategoryLabel(category)}</Link>
+        <Link to={`/category/${category}`} className="tag" data-category={category}>{getCategoryLabel(category)}</Link>
         <h1>{title}</h1>
         <p className="price">{formatPrice(price)}</p>
         <p className="item-detail__description">{description}</p>
