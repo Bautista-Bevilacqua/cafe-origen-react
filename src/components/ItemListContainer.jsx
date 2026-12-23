@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
-import { getProducts } from '../services/products.js'
+import { getCachedProducts, getProducts } from '../services/products.js'
 import { getCategoryLabel } from '../utils/categories.js'
 import { getErrorMessage } from '../utils/firebaseErrors.js'
 import CategoryStrip from './CategoryStrip.jsx'
@@ -24,7 +24,10 @@ function ItemListContainer({ greeting }) {
     let isCurrent = true
 
     const loadProducts = async () => {
-      setLoading(true)
+      // Si ya se vio esta lista, se muestra enseguida y se actualiza al llegar la respuesta.
+      const cachedProducts = getCachedProducts(categoryId)
+      if (cachedProducts) setItems(cachedProducts)
+      setLoading(!cachedProducts)
       setError(null)
       try {
         const products = await getProducts(categoryId)

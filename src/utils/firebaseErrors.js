@@ -5,6 +5,8 @@ const CREDENTIALS_MESSAGE = 'El email o la contraseña no son correctos.'
 const MESSAGES = {
   'permission-denied': 'No tenés permiso para hacer esta operación.',
   unavailable: CONNECTION_MESSAGE,
+  // Firestore Lite informa así los cortes de conexión.
+  unknown: CONNECTION_MESSAGE,
   'auth/network-request-failed': CONNECTION_MESSAGE,
   'auth/invalid-credential': CREDENTIALS_MESSAGE,
   'auth/user-not-found': CREDENTIALS_MESSAGE,

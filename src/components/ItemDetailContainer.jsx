@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useCart } from '../context/CartContext.jsx'
 import useDocumentTitle from '../hooks/useDocumentTitle.js'
-import { getProductById } from '../services/products.js'
+import { getCachedProduct, getProductById } from '../services/products.js'
 import { getErrorMessage } from '../utils/firebaseErrors.js'
 import ItemDetail from './ItemDetail.jsx'
 import Loader from './Loader.jsx'
@@ -11,8 +11,8 @@ import Message from './Message.jsx'
 function ItemDetailContainer() {
   const { id } = useParams()
   const { addItem, getQuantity } = useCart()
-  const [product, setProduct] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [product, setProduct] = useState(() => getCachedProduct(id) ?? null)
+  const [loading, setLoading] = useState(!product)
   const [error, setError] = useState(null)
   const [attempt, setAttempt] = useState(0)
 
@@ -22,7 +22,10 @@ function ItemDetailContainer() {
     let isCurrent = true
 
     const loadProduct = async () => {
-      setLoading(true)
+      // Si el producto vino con el catálogo, se muestra enseguida y se actualiza su stock.
+      const cachedProduct = getCachedProduct(id)
+      if (cachedProduct) setProduct(cachedProduct)
+      setLoading(!cachedProduct)
       setError(null)
       try {
         const foundProduct = await getProductById(id)

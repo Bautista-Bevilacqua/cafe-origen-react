@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, getDocFromServer, serverTimestamp } from 'firebase/firestore'
+import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore/lite'
 import { db } from '../firebase/config.js'
 
 // Error con un mensaje pensado para mostrarle al usuario tal cual.
@@ -6,10 +6,9 @@ const createUserError = (message) =>
   Object.assign(new Error(message), { code: 'order/invalid-cart' })
 
 // El carrito puede haber quedado guardado hace días: se compara con los datos actuales.
-// getDocFromServer falla si no hay conexión; así la orden no queda pendiente en segundo plano.
 async function verifyCart(cart) {
   const snapshots = await Promise.all(
-    cart.map(({ id }) => getDocFromServer(doc(db, 'products', id))),
+    cart.map(({ id }) => getDoc(doc(db, 'products', id))),
   )
 
   snapshots.forEach((snapshot, index) => {
