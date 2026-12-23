@@ -22,3 +22,13 @@ export const validateRegister = ({ email, password, confirmPassword }) =>
     password: password.length < 6 ? 'La contraseña debe tener al menos 6 caracteres.' : '',
     confirmPassword: password === confirmPassword ? '' : 'Las contraseñas no coinciden.',
   })
+
+const countDigits = (text) => text.replace(/\D/g, '').length
+
+export const validateDelivery = ({ fullName, phone, address, city }) =>
+  onlyErrors({
+    fullName: fullName.trim().includes(' ') ? '' : 'Ingresá tu nombre y apellido.',
+    phone: countDigits(phone) >= 8 ? '' : 'Ingresá un teléfono con al menos 8 números.',
+    address: address.trim() ? '' : 'Ingresá la dirección de entrega.',
+    city: city.trim() ? '' : 'Ingresá la ciudad.',
+  })

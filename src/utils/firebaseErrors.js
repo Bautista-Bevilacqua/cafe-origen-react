@@ -19,4 +19,8 @@ const MESSAGES = {
 
 const DEFAULT_MESSAGE = 'Ocurrió un error inesperado. Intentá de nuevo en unos minutos.'
 
-export const getErrorMessage = (error) => MESSAGES[error?.code] ?? DEFAULT_MESSAGE
+export function getErrorMessage(error) {
+  // Los errores del carrito ya vienen con un mensaje en español.
+  if (error?.code === 'order/invalid-cart') return error.message
+  return MESSAGES[error?.code] ?? DEFAULT_MESSAGE
+}

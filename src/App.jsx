@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Cart from './components/Cart.jsx'
+import Checkout from './components/Checkout.jsx'
 import ItemDetailContainer from './components/ItemDetailContainer.jsx'
 import ItemListContainer from './components/ItemListContainer.jsx'
 import Layout from './components/Layout.jsx'
@@ -37,6 +38,7 @@ function App() {
               <Route path="/cart" element={<Cart />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/checkout" element={<Checkout />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
